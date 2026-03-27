@@ -1,0 +1,14 @@
+<% if RedmineZenedit.cable_available? %>
+  <div id="zenedit-viewers">
+    <div class="draft-icons-wrapper">
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    setInterval(() => {
+      if (document.hidden) return
+      const activity = $('div#update:visible').length > 0 ? 'edit' : 'open'
+      notificationsConsumer.send('zenedit_message', { activity: activity, object: 'issue', issue_id: <%= @issue.id %> })
+    }, 10000)
+  </script>
+<% end %>
